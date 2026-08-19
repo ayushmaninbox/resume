@@ -1,8 +1,8 @@
 \documentclass[10pt, letterpaper]{article}
 \usepackage[
     ignoreheadfoot,
-    top=0.8cm,
-    bottom=0.8cm,
+    top=0.7cm,
+    bottom=0.5cm,
     left=1.6cm,
     right=1.6cm,
     footskip=0.5cm,
@@ -51,7 +51,7 @@
 \pagenumbering{gobble}
 
 \titleformat{\section}{\needspace{2\baselineskip}\bfseries\large\raggedright}{}{0pt}{}[\vspace{1pt}\titlerule]
-\titlespacing{\section}{-1pt}{0.18cm}{0.10cm}
+\titlespacing{\section}{-1pt}{0.13cm}{0.08cm}
 
 \renewcommand\labelitemi{$\vcenter{\hbox{\small$\bullet$}}$}
 
@@ -144,6 +144,20 @@
 \section{Projects}
 
 \titlerow{%
+    \textbf{Artificial Stupidity — From-Scratch LLM \& Text-to-Image Models}
+}{%
+    \href{https://artificial-stupidity.vercel.app}{\textbf{[LIVE DEMO]}} \;
+    \href{https://github.com/ayushmaninbox/artificial-stupidity}{\textbf{[GITHUB]}} \;
+    \href{https://huggingface.co/ayushmaninbox}{\textbf{[MODELS]}}
+}
+\begin{onecolentry}
+\begin{highlights}
+    \item Trained six from-scratch transformers with \textbf{1-bit/ternary quantization-aware training} (straight-through estimator, \textbf{PyTorch}), compressing 3.1 MB → \textbf{83 KB} at \textbf{37.7×}; fine-tuned \textbf{GPT-2} on a self-scraped 116.9 MB corpus.
+    \item Built a \textbf{13.7M-parameter text-to-image diffusion model} from scratch (\textbf{14 MB} int8, \textbf{186 ms}/image on CPU) and shipped both models fully client-side via \textbf{Web Workers} + \textbf{onnxruntime-web} — a zero-backend \textbf{Next.js} site at \$0 cost.
+\end{highlights}
+\end{onecolentry}
+
+\titlerow{%
     \textbf{MimicOS — Native Android Controller \& Mirroring App}
 }{%
     \href{https://github.com/ayushmaninbox/homebrew-mimic-os}{\textbf{[LIVE DEMO]}} \;
@@ -170,19 +184,6 @@
 \end{highlights}
 \end{onecolentry}
 
-\titlerow{%
-    \textbf{calm/me — Real-Time AI Therapy App}
-}{%
-    \href{https://calm-me.netlify.app}{\textbf{[LIVE DEMO]}} \;
-    \href{https://github.com/ayushmaninbox/calm-me}{\textbf{[GITHUB]}}
-}
-\begin{onecolentry}
-\begin{highlights}
-    \item Cut emotional escalation by \textbf{40\%} in a 50-user beta via \textbf{Hume AI} + \textbf{WebRTC}, achieving sub-\textbf{300ms} emotion inference latency.
-    \item Improved retention by \textbf{2.3×} and conversions by \textbf{28\%} via multi-provider \textbf{OAuth}, \textbf{Firebase} persistent chat, and analytics.
-\end{highlights}
-\end{onecolentry}
-
 %% ── SKILLS ───────────────────────────────────────────────────────────────────
 \section{Technical Skills}
 \begin{onecolentry}
@@ -194,12 +195,14 @@
 \begin{onecolentry}
     \textbf{Backend \& Data:} FastAPI, Node.js, Express, PostgreSQL, MySQL, MongoDB, Salesforce Bulk API 2.0
 \end{onecolentry}
-    \textbf{Auth \& Security:} OAuth 2.0, JWT, Session Management, Refresh Tokens, MFA, OWASP Top 10
 \begin{onecolentry}
-    \textbf{AI/ML:} PyTorch, TensorFlow, Scikit-learn, OpenCV, LLMs
+    \textbf{Auth \& Security:} OAuth 2.0, JWT, Session Management, Refresh Tokens, MFA, OWASP Top 10
 \end{onecolentry}
 \begin{onecolentry}
-    \textbf{DevOps \& Cloud:} AWS EC2, AWS S3, AWS RDS, AWS IAM, Cloudflare R2, Docker, GitHub Actions (CI/CD), Nginx, Linux, GCP
+    \textbf{AI/ML:} PyTorch, TensorFlow, Scikit-learn, OpenCV, LLMs, Diffusion Models, Quantization (QAT), ONNX Runtime
+\end{onecolentry}
+\begin{onecolentry}
+    \textbf{DevOps \& Cloud:} AWS (EC2, S3, RDS, IAM), Cloudflare R2, Docker, GitHub Actions (CI/CD), Nginx, Linux, GCP
 \end{onecolentry}
 
 %% ── CERTIFICATIONS ───────────────────────────────────────────────────────────
