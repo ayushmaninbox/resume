@@ -1,0 +1,211 @@
+\documentclass[10pt, letterpaper]{article}
+\usepackage[
+    ignoreheadfoot,
+    top=0.8cm,
+    bottom=0.8cm,
+    left=1.6cm,
+    right=1.6cm,
+    footskip=0.5cm,
+]{geometry}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{primaryColor}{RGB}{0,0,200}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+\usepackage{amsmath}
+\usepackage[
+    pdftitle={Ayushman Mohapatra's CV},
+    pdfauthor={Ayushman Mohapatra},
+    colorlinks=true,
+    urlcolor=primaryColor,
+    linkcolor=primaryColor,
+    citecolor=primaryColor
+]{hyperref}
+\usepackage[pscoord]{eso-pic}
+\usepackage{calc}
+\usepackage{bookmark}
+\usepackage{lastpage}
+\usepackage{changepage}
+\usepackage{paracol}
+\usepackage{ifthen}
+\usepackage{needspace}
+\usepackage{iftex}
+\usepackage[normalem]{ulem}
+
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    \usepackage[T1]{fontenc}
+    \usepackage[utf8]{inputenc}
+    \usepackage{lmodern}
+\fi
+\usepackage{charter}
+
+\raggedright
+\pagestyle{empty}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\columnsep}{0.15cm}
+\pagenumbering{gobble}
+
+\titleformat{\section}{\needspace{2\baselineskip}\bfseries\large\raggedright}{}{0pt}{}[\vspace{1pt}\titlerule]
+\titlespacing{\section}{-1pt}{0.18cm}{0.10cm}
+
+\renewcommand\labelitemi{$\vcenter{\hbox{\small$\bullet$}}$}
+
+\newenvironment{highlights}{
+    \begin{itemize}[topsep=0.04cm, parsep=0.04cm, itemsep=0pt, leftmargin=10pt]
+}{\end{itemize}}
+
+\newenvironment{onecolentry}{
+    \begin{adjustwidth}{0cm}{0cm}
+}{\end{adjustwidth}}
+
+% Original twocolentry — used for education/certifications (date only on right)
+\newenvironment{twocolentry}[2][]{
+    \onecolentry
+    \def\secondColumn{#2}
+    \setcolumnwidth{\fill, 4.5cm}
+    \begin{paracol}{2}
+}{
+    \switchcolumn
+    \raggedleft \secondColumn
+    \end{paracol}
+    \endonecolentry
+}
+
+% Full-width title row: left=bold title, right=links+date
+% Usage: \titlerow{Left bold text}{Right content}
+\newcommand{\titlerow}[2]{%
+    \begin{onecolentry}
+    \noindent\begin{tabularx}{\linewidth}{@{}X r@{}}
+        #1 & #2
+    \end{tabularx}
+    \endonecolentry
+}
+
+\let\OldHref\href
+\renewcommand{\href}[2]{\OldHref{#1}{\uline{#2}}}
+
+\begin{document}
+
+%% ── HEADER ───────────────────────────────────────────────────────────────────
+\begin{center}
+    {\fontsize{20pt}{20pt}\selectfont \textbf{Ayushman Mohapatra}}\\[5pt]
+    \faEnvelope \, \href{mailto:ayushmanmohapatra895@gmail.com}{ayushmanmohapatra895@gmail.com} \, $|$ \,
+    \faLinkedin \, \href{https://linkedin.com/in/ayushman-mohapatra}{LinkedIn} \, $|$ \,
+    \faGithub \, \href{https://github.com/ayushmaninbox}{GitHub} \, $|$ \,
+    \faGlobe \, \href{https://www.ayushmaninbox.in}{Portfolio}
+\end{center}
+\vspace{0.05cm}
+
+%% ── EDUCATION ────────────────────────────────────────────────────────────────
+\section{Education}
+\begin{twocolentry}{2023 – 2027}
+    \textbf{Vellore Institute of Technology (VIT)}, B.Tech Computer Science — Business Systems
+\end{twocolentry}
+\begin{twocolentry}{2024 – 2025}
+    \textbf{Indian Institute of Technology (IIT), Ropar}, Minor in Artificial Intelligence
+\end{twocolentry}
+
+%% ── EXPERIENCE ───────────────────────────────────────────────────────────────
+\section{Professional Experience}
+
+\titlerow{%
+    \textbf{Full Stack Engineering Intern, Cloudbyz} \normalfont\small (May 2026 – June 2026)
+}{%
+    \href{https://github.com/ayushmaninbox/cloudbyz-backup_archive_restore}{\textbf{[CONTRIBUTION LINK]}}
+}
+\begin{onecolentry}
+\begin{highlights}
+    \item Proposed and architected migration from SOAP username/password auth to \textbf{OAuth 2.0 Authorization Code Flow} with encrypted \textbf{refresh tokens} for an enterprise Salesforce Backup \& Restore platform built on \textbf{FastAPI}, \textbf{PostgreSQL}, and \textbf{Salesforce Bulk API 2.0} — eliminating all password storage and aligning with SaaS security standards.
+    \item Redesigned \textbf{PostgreSQL} schema (\texttt{salesforce\_org\_connections}, \texttt{auth\_audit\_logs}) using \textbf{psycopg2}, replacing credential fields with encrypted tokens — enabling \textbf{MFA-compatible}, revokable multi-org access with structured audit event logs.
+    \item Evaluated \textbf{JWT Bearer Flow} (PyJWT, RSA signing, token exchange) vs.\ refresh-token rotation as auth strategies; documented security, MFA compatibility, and compliance trade-offs to inform the platform roadmap.
+\end{highlights}
+\end{onecolentry}
+
+\titlerow{%
+    \textbf{Full Stack Web Developer Freelancer, InDiiServe.ai} \normalfont\small (Mar 2026 – Present)
+}{%
+    \href{https://indiiserve.ai}{\textbf{[WEBSITE]}} \;
+}
+\begin{onecolentry}
+\begin{highlights}
+    \item Architected and deployed \textbf{5+ production-grade client platforms} (finance, healthcare, retail, manufacturing) using \textbf{Next.js 16}, \textbf{React 19}, \textbf{Tailwind CSS 4.0}, \textbf{PHP 8}, and \textbf{MySQL/PostgreSQL}.
+    \item Developed a financial services portal and retail e-commerce showcase, integrating a custom headless \textbf{Tiptap CMS} and CSV-based data engines, reducing client content-publishing overhead by \textbf{70\%} and optimizing FCP to under \textbf{1.2s}.
+    \item Engineered an automated medical appointment scheduler featuring automated \textbf{Meta WhatsApp Cloud API} alerts, programmatically generating payment UPI QR codes and syncing templates to achieve sub-\textbf{1s} confirmation times.
+    \item Restructured and modernized a legacy e-commerce platform from PHP 5 to PHP 8 with a custom \textbf{MySQLi} database translation wrapper, eliminating security vulnerabilities and reducing database query latency.
+\end{highlights}
+\end{onecolentry}
+
+%% ── PROJECTS ─────────────────────────────────────────────────────────────────
+\section{Projects}
+
+\titlerow{%
+    \textbf{MimicOS — Native Android Controller \& Mirroring App}
+}{%
+    \href{https://github.com/ayushmaninbox/homebrew-mimic-os}{\textbf{[LIVE DEMO]}} \;
+    \href{https://github.com/ayushmaninbox/mimic-os}{\textbf{[GITHUB]}}
+}
+\begin{onecolentry}
+\begin{highlights}
+    \item Engineered a native macOS controller in \textbf{Swift 6} and \textbf{SwiftUI} for phone mirroring and two-way file transfers, achieving a \textbf{0\% phone-side footprint}.
+    \item Reduced screen-mirroring latency to \textbf{under 30ms} by streaming hardware-accelerated H.264 video via \textbf{scrcpy} and \textbf{ADB}.
+    \item Developed a Finder-style file explorer and a floating controller docked dynamically via macOS \textbf{Accessibility API} (\textbf{AXObserver}).
+\end{highlights}
+\end{onecolentry}
+
+\titlerow{%
+    \textbf{Retail Data Hub — Smart Supply Chain Platform}
+}{%
+    \href{https://retail-hub.netlify.app/}{\textbf{[LIVE DEMO]}} \;
+    \href{https://github.com/ayushmaninbox/retail-data-hub}{\textbf{[GITHUB]}}
+}
+\begin{onecolentry}
+\begin{highlights}
+    \item Reduced query latency from \textbf{12s → under 2s} on a \textbf{10M+ row} dataset using a \textbf{Medallion Architecture} pipeline with \textbf{DuckDB} and \textbf{Apache Parquet}.
+    \item Achieved \textbf{8\% MAPE} on 90-day forecasts via a \textbf{PyTorch LSTM}, surfaced through a \textbf{FastAPI} backend and \textbf{Next.js} dashboard with \textbf{Gemini 2.0}.
+\end{highlights}
+\end{onecolentry}
+
+\titlerow{%
+    \textbf{calm/me — Real-Time AI Therapy App}
+}{%
+    \href{https://calm-me.netlify.app}{\textbf{[LIVE DEMO]}} \;
+    \href{https://github.com/ayushmaninbox/calm-me}{\textbf{[GITHUB]}}
+}
+\begin{onecolentry}
+\begin{highlights}
+    \item Cut emotional escalation by \textbf{40\%} in a 50-user beta via \textbf{Hume AI} + \textbf{WebRTC}, achieving sub-\textbf{300ms} emotion inference latency.
+    \item Improved retention by \textbf{2.3×} and conversions by \textbf{28\%} via multi-provider \textbf{OAuth}, \textbf{Firebase} persistent chat, and analytics.
+\end{highlights}
+\end{onecolentry}
+
+%% ── SKILLS ───────────────────────────────────────────────────────────────────
+\section{Technical Skills}
+\begin{onecolentry}
+    \textbf{Languages:} Python, JavaScript (ES6+), Swift 6, PHP, Java, C/C++, SQL
+\end{onecolentry}
+\begin{onecolentry}
+    \textbf{Frontend:} React 19, Next.js 16, Tailwind CSS 4.0, SwiftUI, GSAP, React Three Fiber (R3F), Framer Motion, PDF.js
+\end{onecolentry}
+\begin{onecolentry}
+    \textbf{Backend \& Data:} FastAPI, Node.js, Express, PostgreSQL, MySQL, MongoDB, Salesforce Bulk API 2.0
+\end{onecolentry}
+    \textbf{Auth \& Security:} OAuth 2.0, JWT, Session Management, Refresh Tokens, MFA, OWASP Top 10
+\begin{onecolentry}
+    \textbf{AI/ML:} PyTorch, TensorFlow, Scikit-learn, OpenCV, LLMs
+\end{onecolentry}
+\begin{onecolentry}
+    \textbf{DevOps \& Cloud:} AWS EC2, AWS S3, AWS RDS, AWS IAM, Cloudflare R2, Docker, GitHub Actions (CI/CD), Nginx, Linux, GCP
+\end{onecolentry}
+
+%% ── CERTIFICATIONS ───────────────────────────────────────────────────────────
+\section{Certifications}
+\begin{twocolentry}{Jun 2026}
+    \href{https://drive.google.com/file/d/1O0VNzJasGqYzkHAGrNYOehbAznwuC8hy/view?usp=drive_link}{\textbf{Certificate of Completion — Cloudbyz Full Stack Engineering Internship}}
+\end{twocolentry}
+
+\end{document}
