@@ -1,11 +1,11 @@
 \documentclass[10pt, letterpaper]{article}
 \usepackage[
     ignoreheadfoot,
-    top=0.7cm,
-    bottom=0.5cm,
+    top=0.6cm,
+    bottom=0.45cm,
     left=1.6cm,
     right=1.6cm,
-    footskip=0.5cm,
+    footskip=0.4cm,
 ]{geometry}
 \usepackage{titlesec}
 \usepackage{tabularx}
@@ -51,12 +51,12 @@
 \pagenumbering{gobble}
 
 \titleformat{\section}{\needspace{2\baselineskip}\bfseries\large\raggedright}{}{0pt}{}[\vspace{1pt}\titlerule]
-\titlespacing{\section}{-1pt}{0.13cm}{0.08cm}
+\titlespacing{\section}{-1pt}{0.10cm}{0.06cm}
 
 \renewcommand\labelitemi{$\vcenter{\hbox{\small$\bullet$}}$}
 
 \newenvironment{highlights}{
-    \begin{itemize}[topsep=0.04cm, parsep=0.04cm, itemsep=0pt, leftmargin=10pt]
+    \begin{itemize}[topsep=0.02cm, parsep=0.02cm, itemsep=0pt, leftmargin=10pt]
 }{\end{itemize}}
 
 \newenvironment{onecolentry}{
@@ -93,13 +93,13 @@
 
 %% ── HEADER ───────────────────────────────────────────────────────────────────
 \begin{center}
-    {\fontsize{20pt}{20pt}\selectfont \textbf{Ayushman Mohapatra}}\\[5pt]
+    {\fontsize{20pt}{20pt}\selectfont \textbf{Ayushman Mohapatra}}\\[4pt]
     \faEnvelope \, \href{mailto:ayushmanmohapatra895@gmail.com}{ayushmanmohapatra895@gmail.com} \, $|$ \,
     \faLinkedin \, \href{https://linkedin.com/in/ayushman-mohapatra}{LinkedIn} \, $|$ \,
     \faGithub \, \href{https://github.com/ayushmaninbox}{GitHub} \, $|$ \,
     \faGlobe \, \href{https://www.ayushmaninbox.in}{Portfolio}
 \end{center}
-\vspace{0.05cm}
+\vspace{0.02cm}
 
 %% ── EDUCATION ────────────────────────────────────────────────────────────────
 \section{Education}
@@ -172,15 +172,14 @@
 \end{onecolentry}
 
 \titlerow{%
-    \textbf{Retail Data Hub — Smart Supply Chain Platform}
+    \textbf{Argus AML — Autonomous Agentic Anti-Money Laundering Platform}
 }{%
-    \href{https://retail-hub.netlify.app/}{\textbf{[LIVE DEMO]}} \;
-    \href{https://github.com/ayushmaninbox/retail-data-hub}{\textbf{[GITHUB]}}
+    \href{https://github.com/ayushmaninbox/argus-aml}{\textbf{[GITHUB]}}
 }
 \begin{onecolentry}
 \begin{highlights}
-    \item Reduced query latency from \textbf{12s → under 2s} on a \textbf{10M+ row} dataset using a \textbf{Medallion Architecture} pipeline with \textbf{DuckDB} and \textbf{Apache Parquet}.
-    \item Achieved \textbf{8\% MAPE} on 90-day forecasts via a \textbf{PyTorch LSTM}, surfaced through a \textbf{FastAPI} backend and \textbf{Next.js} dashboard with \textbf{Gemini 2.0}.
+    \item Architected an autonomous AML compliance agent (\textbf{FastAPI}, \textbf{Next.js 16}, \textbf{Gemini 2.5 Flash}) that dynamically plans tool execution from NL queries, with Human-in-the-Loop overrides and plain-English explainability.
+    \item Engineered 20 AML features across \textbf{2.46M+ transactions} via hash-based sampling; achieved \textbf{96\% precision@50} and \textbf{78\% typology recall} fusing 5 rule detectors with an unsupervised \textbf{Isolation Forest}.
 \end{highlights}
 \end{onecolentry}
 
